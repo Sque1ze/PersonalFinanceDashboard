@@ -1,0 +1,44 @@
+@model TransactionFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+<input asp-for="Id" type="hidden" />
+<div class="row g-3">
+    <div class="col-md-8">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" placeholder="Example: Salary, Groceries, Freelance project" />
+        <span asp-validation-for="Title" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Amount" class="form-label"></label>
+        <input asp-for="Amount" class="form-control" />
+        <span asp-validation-for="Amount" class="text-danger small"></span>
+    </div>
+    @if (ViewData["LockType"] as bool? == true)
+    {
+        <input asp-for="Type" type="hidden" />
+    }
+    else
+    {
+        <div class="col-md-4">
+            <label asp-for="Type" class="form-label"></label>
+            <select asp-for="Type" asp-items="Html.GetEnumSelectList<TransactionType>()" class="form-select" id="transactionType"></select>
+            <span asp-validation-for="Type" class="text-danger small"></span>
+        </div>
+    }
+    <div class="col-md-4">
+        <label asp-for="CategoryId" class="form-label">Category</label>
+        <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select" id="categorySelect">
+            <option value="">Select category</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Date" class="form-label"></label>
+        <input asp-for="Date" type="date" class="form-control" />
+        <span asp-validation-for="Date" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" rows="4" class="form-control" placeholder="Optional note"></textarea>
+        <span asp-validation-for="Description" class="text-danger small"></span>
+    </div>
+</div>

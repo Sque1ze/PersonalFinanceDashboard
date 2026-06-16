@@ -1,0 +1,16 @@
+@model TransactionFormViewModel
+@{
+    ViewData["Title"] = "Edit Transaction";
+}
+<div class="card app-card form-card">
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            <partial name="_TransactionForm" model="Model" />
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">Update transaction</button>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

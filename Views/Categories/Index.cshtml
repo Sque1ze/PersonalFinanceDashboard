@@ -1,0 +1,36 @@
+@model IEnumerable<Category>
+@{
+    ViewData["Title"] = "Categories";
+    var selectedType = ViewBag.Type as TransactionType?;
+}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <p class="text-muted mb-0">Create custom categories for income and expenses.</p>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add category</a>
+</div>
+<div class="card app-card mb-4">
+    <div class="card-body d-flex gap-2 flex-wrap">
+        <a asp-action="Index" class="btn btn-sm @(selectedType == null ? "btn-primary" : "btn-outline-primary")">All</a>
+        <a asp-action="Index" asp-route-type="Income" class="btn btn-sm @(selectedType == TransactionType.Income ? "btn-primary" : "btn-outline-primary")">Income</a>
+        <a asp-action="Index" asp-route-type="Expense" class="btn btn-sm @(selectedType == TransactionType.Expense ? "btn-primary" : "btn-outline-primary")">Expense</a>
+    </div>
+</div>
+<div class="card app-card">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Name</th><th>Type</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@item.Name</td>
+                    <td><span class="badge @(item.Type == TransactionType.Income ? "text-bg-success" : "text-bg-danger")">@item.Type</span></td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

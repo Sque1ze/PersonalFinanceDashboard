@@ -1,0 +1,29 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Profile";
+}
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card app-card form-card"><div class="card-body">
+            <h5 class="mb-3">Account details</h5>
+            <form asp-action="Index" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                <div class="row g-3">
+                    <div class="col-md-6"><label asp-for="FirstName" class="form-label"></label><input asp-for="FirstName" class="form-control" /><span asp-validation-for="FirstName" class="text-danger small"></span></div>
+                    <div class="col-md-6"><label asp-for="LastName" class="form-label"></label><input asp-for="LastName" class="form-control" /><span asp-validation-for="LastName" class="text-danger small"></span></div>
+                    <div class="col-12"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger small"></span></div>
+                    <div class="col-12"><label class="form-label">Registered at</label><input value="@Model.RegisteredAtUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm")" class="form-control" disabled /></div>
+                </div>
+                <button class="btn btn-primary mt-4" type="submit">Save profile</button>
+            </form>
+        </div></div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card app-card"><div class="card-body">
+            <h5>Security</h5>
+            <p class="text-muted">Change your password regularly to keep your financial data safe.</p>
+            <a asp-action="ChangePassword" class="btn btn-outline-primary">Change password</a>
+        </div></div>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

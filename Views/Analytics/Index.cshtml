@@ -1,0 +1,62 @@
+@model AnalyticsViewModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Analytics";
+    var expenseLabels = JsonSerializer.Serialize(Model.ExpenseCategoryLabels);
+    var expenseValues = JsonSerializer.Serialize(Model.ExpenseCategoryValues);
+    var monthlyLabels = JsonSerializer.Serialize(Model.MonthlyLabels);
+    var monthlyIncome = JsonSerializer.Serialize(Model.MonthlyIncomeValues);
+    var monthlyExpense = JsonSerializer.Serialize(Model.MonthlyExpenseValues);
+    var balanceLabels = JsonSerializer.Serialize(Model.BalanceLabels);
+    var balanceValues = JsonSerializer.Serialize(Model.BalanceValues);
+}
+<form method="get" class="card app-card mb-4"><div class="card-body">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-4"><label asp-for="FromDate" class="form-label">From</label><input asp-for="FromDate" type="date" class="form-control" /></div>
+        <div class="col-md-4"><label asp-for="ToDate" class="form-label">To</label><input asp-for="ToDate" type="date" class="form-control" /></div>
+        <div class="col-md-4 d-grid"><button class="btn btn-primary" type="submit"><i class="bi bi-bar-chart me-1"></i>Apply period</button></div>
+    </div>
+</div></form>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="summary-card income"><span>Period income</span><strong>@Model.PeriodIncome.ToString("C")</strong></div></div>
+    <div class="col-md-3"><div class="summary-card expense"><span>Period expenses</span><strong>@Model.PeriodExpense.ToString("C")</strong></div></div>
+    <div class="col-md-3"><div class="summary-card balance"><span>Period balance</span><strong>@Model.PeriodBalance.ToString("C")</strong></div></div>
+    <div class="col-md-3"><div class="summary-card"><span>Avg daily expense</span><strong>@Model.AverageDailyExpense.ToString("C")</strong></div></div>
+</div>
+<div class="row g-4">
+    <div class="col-xl-5"><div class="card app-card h-100"><div class="card-body"><h5>Expenses by category</h5><canvas id="expensePie"></canvas></div></div></div>
+    <div class="col-xl-7"><div class="card app-card h-100"><div class="card-body"><h5>Income vs expenses by month</h5><canvas id="monthlyBar"></canvas></div></div></div>
+    <div class="col-12"><div class="card app-card"><div class="card-body"><h5>Balance dynamics</h5><canvas id="balanceLine"></canvas></div></div></div>
+</div>
+@section Scripts {
+<script>
+const expenseLabels = @Html.Raw(expenseLabels);
+const expenseValues = @Html.Raw(expenseValues);
+const monthlyLabels = @Html.Raw(monthlyLabels);
+const monthlyIncome = @Html.Raw(monthlyIncome);
+const monthlyExpense = @Html.Raw(monthlyExpense);
+const balanceLabels = @Html.Raw(balanceLabels);
+const balanceValues = @Html.Raw(balanceValues);
+
+new Chart(document.getElementById('expensePie'), {
+    type: 'doughnut',
+    data: { labels: expenseLabels, datasets: [{ data: expenseValues }] },
+    options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+});
+
+new Chart(document.getElementById('monthlyBar'), {
+    type: 'bar',
+    data: { labels: monthlyLabels, datasets: [
+        { label: 'Income', data: monthlyIncome },
+        { label: 'Expense', data: monthlyExpense }
+    ]},
+    options: { responsive: true, scales: { y: { beginAtZero: true } } }
+});
+
+new Chart(document.getElementById('balanceLine'), {
+    type: 'line',
+    data: { labels: balanceLabels, datasets: [{ label: 'Balance', data: balanceValues, tension: .35, fill: true }] },
+    options: { responsive: true, scales: { y: { beginAtZero: false } } }
+});
+</script>
+}
